@@ -2,6 +2,8 @@
 
 A local multi-agent workbench for macOS. **The UI is Chinese only**; this page is a short English summary. The full documentation is in [README.md](README.md) (Chinese).
 
+One-minute demo video (Chinese, AI voice-over): [Bilibili BV1z1Ciz8EK3](https://www.bilibili.com/video/BV1z1Ciz8EK3/)
+
 ![Light theme](docs/screenshot-light.png)
 
 Dark theme: [docs/screenshot-dark.png](docs/screenshot-dark.png). The screenshots show a made-up demo project.

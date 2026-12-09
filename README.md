@@ -4,6 +4,8 @@
 
 [English](README.en.md)（界面只有中文）
 
+一分钟演示视频：[B站 BV1z1Ciz8EK3](https://www.bilibili.com/video/BV1z1Ciz8EK3/)（配音是 AI 生成的）
+
 ![白天](docs/screenshot-light.png)
 
 夜间的样子见 [docs/screenshot-dark.png](docs/screenshot-dark.png)。截图里是一个虚构的演示项目。

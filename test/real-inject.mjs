@@ -6,7 +6,8 @@ const base = `http://127.0.0.1:${process.env.PORT ?? 7788}/api/p/${pid}`;
 const t0 = Date.now();
 const at = () => ((Date.now() - t0) / 1000).toFixed(1).padStart(5) + 's';
 const state = async () => (await fetch(`${base}/state`)).json();
-const say = async (text) => (await (await fetch(`${base}/say`, { method: 'POST', headers: { 'X-Workgroup': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ text, asTask: false }) })).json()).msg;
+// 第 2 条要带上第 1 条所在的对话：不带的话工作台会把它当成新对话，另开一个会话去做。
+const say = async (text, chatId = null) => (await (await fetch(`${base}/say`, { method: 'POST', headers: { 'X-Workgroup': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ text, asTask: false, chatId }) })).json()).msg;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const before = await state();
@@ -23,7 +24,7 @@ for (;;) {
   await sleep(700);
 }
 await sleep(1500);
-const m2 = await say(`@${agent} 补充一句：回复的最后一行请写“插话已读”。`);
+const m2 = await say(`@${agent} 补充一句：回复的最后一行请写“插话已读”。`, m1.chainId);
 console.log(at(), `发出第 2 条 #${m2.id}（这时它还在跑 sleep）`);
 
 let last = '';
